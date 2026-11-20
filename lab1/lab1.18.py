@@ -23,4 +23,4 @@ def greet(name):
 
 print("Сумма:", summa(5, 10))
 print(greet("Аня"))
-print(summa(1, 2))
+print(summa(1, 2)) 
