@@ -1,0 +1,53 @@
+
+def log_file(file):
+    def decorator(func):
+        def wrapper(*args,**kwrags):
+            eur = func(*args,**kwrags)
+            with open(file,"a",encoding = "utf-8") as f:
+                if eur <= 1000:
+                    if args[0] =="USD":
+                        f.write("BYN:" + str(args[1]/2.99) + " EUR:" + str(args[1] / 2.99 * 3.285) + " RUB:" + str(args[1] / 2.99 *3.4752) + "\n")
+                    elif args[0] == "BYN":
+                        f.write("USD:" + str(args[1]*2.99) + " EUR:" + str(args[1] * 3.285) + " RUB:" + str(args[1] * 3.4752) + "\n")
+                    elif args[0] == "EUR":
+                        f.write("USD:" + str(args[1] / 3.285 * 2.99) + " BYN:" + str(args[1] / 3.285) + " RUB:" + str(args[1] / 3.285 * 3.4752) + "\n")
+                    elif args[0] == "RUB":
+                        f.write("USD:" + str(args[1] / 3.4752 *2.99) + " EUR:" + str(args[1] / 3.4752 * 3.285) + " BYN:" + str(args[1] / 3.4752) + "\n")
+                else :
+                    f.write("Скидка 1% за сумму 1000 евро:")
+                    if args[0] =="USD":
+                        f.write("BYN:" + str(args[1]/2.99*1.01) + " EUR:" + str(args[1] / 2.99 * 3.285 *1.01) + " RUB:" + str(args[1] / 2.99 *3.4752 *1.01) + "\n")
+                    elif args[0] == "BYN":
+                        f.write("USD:" + str(args[1]*2.99*1.01) + " EUR:" + str(args[1] * 3.285*1.01) + " RUB:" + str(args[1] * 3.4752*1.01) + "\n")
+                    elif args[0] == "EUR":
+                        f.write("USD:" + str(args[1] / 3.285 * 2.99*1.01) + " BYN:" + str(args[1] / 3.285*1.01) + " RUB:" + str(args[1] / 3.285 * 3.4752*1.01) + "\n")
+                    elif args[0] == "RUB":
+                        f.write("USD:" + str(args[1] / 3.4752 *2.99*1.01) + " EUR:" + str(args[1] / 3.4752 * 3.285*1.01) + " BYN:" + str(args[1] / 3.4752*1.01) + "\n")
+                    
+            return eur
+        return wrapper
+    return decorator
+
+
+
+@log_file("per.txt")
+def per(val,sum):
+        if val =="USD":
+            return sum / 2.99 * 3.285
+        elif val == "BYN":
+            return sum * 3.285
+        elif val == "EUR":
+            return sum
+        elif val == "RUB":
+            return sum / 3.4752 * 3.285
+        
+
+
+while True:
+    val = input("Введите валюту/выход")
+    if val == "выход":
+        break
+    else:
+        sum = float(input("Введите сумму в выбраной валюте:"))
+        per(val,sum)
+
